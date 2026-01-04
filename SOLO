@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UPSC Solo Leveling – Prelims Mode</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;padding:10px;background:#000;color:#e5e7eb;font-family:system-ui}
+h1{text-align:center;color:#38bdf8}
+h2{color:#7dd3fc;font-size:16px;margin-top:14px}
+.box{border:1px solid #1e293b;border-radius:14px;padding:10px;margin-bottom:10px;background:#020617}
+.status{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.card{border:1px solid #1e293b;border-radius:12px;padding:8px;text-align:center;font-size:13px}
+.barwrap{background:#020617;border:1px solid #1e293b;height:8px;border-radius:6px;margin-top:4px}
+.bar{height:100%;background:#38bdf8;width:0%}
+label{display:block;font-size:13px;margin:6px 0}
+input[type=checkbox]{accent-color:#38bdf8;margin-right:6px}
+button{width:100%;padding:14px;border:none;border-radius:14px;background:#0ea5e9;color:#000;font-weight:700;margin-top:6px}
+button.locked{background:#374151;color:#9ca3af}
+.boss{background:#ef4444;color:#fff}
+.log{height:130px;overflow-y:auto;border:1px solid #1e293b;border-radius:12px;padding:8px;font-size:12px}
+.toggle{background:#22c55e}
+</style>
+</head>
+
+<body>
+
+<h1>⚔️ UPSC SOLO LEVELING</h1>
+
+<div class="box">
+<h2>🎯 MODE CONTROL</h2>
+<button class="toggle" onclick="togglePrelims()">Toggle Prelims Mode</button>
+<div id="modeStatus"></div>
+</div>
+
+<div class="box">
+<h2>🧬 Hunter Status</h2>
+<div class="status">
+<div class="card">Level<br><b id="level">1</b></div>
+<div class="card">XP<br><b id="xp">0</b></div>
+<div class="card">GS
+<div class="barwrap"><div id="gsBar" class="bar"></div></div></div>
+<div class="card">Sociology
+<div class="barwrap"><div id="socBar" class="bar"></div></div></div>
+</div>
+</div>
+
+<div class="box">
+<h2>📜 PRELIMS SYLLABUS</h2>
+<label><input type="checkbox">Polity – Fundamental Rights</label>
+<label><input type="checkbox">History – Modern India</label>
+<label><input type="checkbox">Geography – Indian Physical</label>
+<label><input type="checkbox">Economy – Inflation</label>
+<label><input type="checkbox">Environment – Ecology</label>
+</div>
+
+<button onclick="studyGS()">📘 Study GS</button>
+<button id="answerBtn" onclick="answer()">✍️ Answer Writing</button>
+<button id="bossBtn" class="boss" onclick="boss()">🐉 Thinker Boss</button>
+
+<div class="box">
+<h2>📖 Log</h2>
+<div id="log" class="log"></div>
+</div>
+
+<script>
+let d = JSON.parse(localStorage.getItem("prelimsModeGame")) || {
+level:1,xp:0,gs:0,soc:0,prelimsMode:true
+};
+
+function save(){localStorage.setItem("prelimsModeGame",JSON.stringify(d));}
+
+function log(m){
+let l=document.getElementById("log");
+l.innerHTML+=m+"<br>";
+l.scrollTop=l.scrollHeight;
+}
+
+function update(){
+level.innerText=d.level;
+xp.innerText=d.xp;
+gsBar.style.width=Math.min(d.gs,100)+"%";
+socBar.style.width=Math.min(d.soc,100)+"%";
+
+if(d.prelimsMode){
+modeStatus.innerText="🟢 PRELIMS MODE ACTIVE";
+answerBtn.classList.add("locked");
+bossBtn.classList.add("locked");
+}else{
+modeStatus.innerText="🔓 MAINS MODE ACTIVE";
+answerBtn.classList.remove("locked");
+bossBtn.classList.remove("locked");
+}
+}
+
+function togglePrelims(){
+d.prelimsMode=!d.prelimsMode;
+save();update();
+log("Mode switched");
+}
+
+function studyGS(){
+d.xp+=30; d.gs+=10;
+if(d.xp>=d.level*100){d.xp-=d.level*100;d.level++;log("✨ Level Up");}
+save();update();
+log("📘 GS studied");
+}
+
+function answer(){
+if(d.prelimsMode){
+log("❌ Answer writing locked in Prelims Mode");
+return;
+}
+d.xp+=25; d.soc+=10;
+save();update();
+log("✍️ Answer written");
+}
+
+function boss(){
+if(d.prelimsMode){
+log("❌ Thinker Boss locked until Prelims clear");
+return;
+}
+log("🐉 Boss fight allowed");
+}
+
+update();
+log("⚔️ Prelims Mode Ready");
+</script>
+
+</body>
+</html>
